@@ -1,0 +1,123 @@
+.hero-orbit-scene {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    animation: hero-orbit-spin var(--orbit-duration, 18s) linear infinite;
+    animation-delay: var(--orbit-delay, 0s);
+    transform: translate(-50%, -50%) rotate(var(--orbit-angle, 0deg))
+      translateY(calc(var(--orbit-radius, var(--orbit-radius-lg, 180px)) * -1));
+    transform-origin: center;
+    will-change: transform;
+    z-index: -1;
+  }
+
+  .hero-orbit-item img {
+    width: var(--orbit-item-size, auto);
+    height: auto;
+    animation: hero-orbit-counter var(--orbit-duration, 18s) linear infinite;
+    animation-delay: var(--orbit-delay, 0s);
+    will-change: transform;
+  }
+
+  .hero-orbit-item-1 {
+    --orbit-angle: 300deg;
+    --orbit-radius-lg: clamp(120px, 28vw, 230px);
+    --orbit-duration: 18s;
+  }
+
+  .hero-orbit-item-2 {
+    --orbit-angle: 60deg;
+    --orbit-radius-lg: clamp(120px, 28vw, 230px);
+    --orbit-duration: 18s;
+  }
+
+  .hero-orbit-item-3 {
+    --orbit-angle: 180deg;
+    --orbit-radius-lg: clamp(140px, 30vw, 250px);
+    --orbit-duration: 18s;
+  }
+
+  .hero-center-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+  }
+
+  .hero-center-ring {
+    display: block;
+    width: 100%;
+    animation: hero-center-spin 16s linear infinite;
+    transform-origin: center;
+    will-change: transform;
+  }
+
+  .hero-center-wrap {
+    width: var(--hero-center-size, 215px);
+  }
+
+  @media (max-width: 1024px) {
+    .hero-center-wrap {
+      --hero-center-size: 190px;
+    }
+
+    .hero-orbit-item {
+      --orbit-radius: clamp(105px, 22vw, 185px);
+    }
+
+    .hero-orbit-item img {
+      --orbit-item-size: clamp(60px, 12vw, 110px);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-center-wrap {
+      --hero-center-size: 170px;
+    }
+
+    .hero-orbit-item {
+      --orbit-radius: clamp(95px, 26vw, 160px);
+    }
+
+    .hero-orbit-item img {
+      --orbit-item-size: clamp(56px, 16vw, 96px);
+    }
+  }
+
+  @keyframes hero-orbit-spin {
+    from {
+      transform: translate(-50%, -50%) rotate(var(--orbit-angle, 0deg))
+        translateY(calc(var(--orbit-radius, var(--orbit-radius-lg, 180px)) * -1));
+    }
+
+    to {
+      transform: translate(-50%, -50%) rotate(calc(var(--orbit-angle, 0deg) + 360deg))
+        translateY(calc(var(--orbit-radius, var(--orbit-radius-lg, 180px)) * -1));
+    }
+  }
+
+  @keyframes hero-orbit-counter {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes hero-center-spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(-360deg);
+    }
+  }

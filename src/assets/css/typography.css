@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+    --brand: #007AFF;
+    --secondary: #00E1FF;
+    --font-base: 15px;
+    --primary-font: 'Inter', sans-serif;
+    --secondary-font: 'Plus Jakarta Sans', sans-serif;
+    --darkblack: #020719;
+    --darkblack2: #060D20;
+    --blue: #0084FF;
+    --red: #F94F40;
+    --yellow: #FFD900;
+    --green: #95FF00;
+    --indigo: #537AD6;
+    --purple: #9900FF;
+    --soft-orange: #FF9900;
+}
+
+@theme {
+    --color-brand: var(--brand);
+    --color-secondary: var(--secondary);
+    --text-base: var(--font-base);
+    --font-primary: var(--primary-font);
+    --font-secondary: var(--secondary-font);
+    --color-darkblack: var(--darkblack);
+    --color-darkblack2: var(--darkblack2);
+    --color-blue: var(--blue);
+    --color-red: var(--red);
+    --color-yellow: var(--yellow);
+    --color-green: var(--green);
+    --color-indigo: var(--indigo);
+    --color-purple: var(--purple);
+    --color-soft-orange: var(--soft-orange);
+}
+
+html {
+    font-size: var(--text-base);
+}
+
+.primary-font {
+    @apply font-primary;
+}
+
+.secondary-font {
+    @apply font-secondary;
+}
+
+@layer base {
+
+    /* Common headings */
+    h1 {
+        @apply font-secondary font-bold xl:text-5xl lg:text-4xl text-3xl text-white;
+    }
+
+    h2 {
+        @apply font-secondary font-bold xl:text-4xl lg:text-3xl text-2xl text-white;
+    }
+
+    h3 {
+        @apply font-secondary font-semibold xl:text-4xl lg:text-3xl text-2xl text-white;
+    }
+
+    h4 {
+        @apply font-secondary font-semibold xl:text-3xl lg:text-2xl text-xl text-white;
+    }
+
+    h5 {
+        @apply font-secondary font-medium xl:text-xl lg:text-lg text-base text-white;
+    }
+
+    h6 {
+        @apply font-secondary font-medium xl:text-lg text-base text-white;
+    }
+
+    p {
+        @apply font-normal lg:text-base text-sm m-0 text-white/80;
+    }
+}

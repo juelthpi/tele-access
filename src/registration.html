@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProTrade Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+  <link href="https://dev.iconly.io/public/S4sA5qJRFWNL/iconly.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <main class="min-h-screen flex flex-col md:flex-row bg-darkblack overflow-hidden relative">
+
+    <!-- Left Side: Image Content -->
+    <div class="hidden md:block md:w-1/2 sticky top-0 h-screen overflow-hidden">
+      <img src="assets/images/auth/1.jpg" alt="Trading environment" class="absolute inset-0 w-full h-full object-cover">
+      <!-- Subtle Overlay for depth -->
+      <div class="absolute inset-0 bg-linear-to-t from-darkblack/80 via-transparent to-transparent"></div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="w-full md:w-1/2 flex flex-col justify-center items-center p-6 relative z-10">
+
+      <div class="w-full max-w-lg space-y-10">
+
+        <!-- Header -->
+        <div class="space-y-3 text-center">
+          <a href="index.html" class="inline-block mb-6">
+            <img src="assets/images/logo.png" alt="Trade Academy Pro" class="max-w-[160px] mx-auto">
+          </a>
+          <h2 class="text-2xl lg:text-3xl font-semibold tracking-tight">Get started now</h2>
+          <p class="text-white/60">Please enter your details to get started</p>
+        </div>
+
+
+        <!-- Credentials Form -->
+        <form class="space-y-4">
+          <div class="space-y-2">
+            <label for="id_name" class="text-sm text-white/80 block ps-1">Name</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 start-0 flex items-center ps-4 text-white/80">
+                <i class="sz-user text-xl"></i>
+              </span>
+              <input type="text" id="id_name" placeholder="Enter your name"
+                class="w-full py-3 ps-12 pe-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-brand focus:ring-0.5 focus:ring-brand transition-all">
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label for="id_login" class="text-sm text-white/80 block ps-1">Email address or username</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 start-0 flex items-center ps-4 text-white/80">
+                <i class="sz-mail-open text-xl"></i>
+              </span>
+              <input type="text" id="id_login" placeholder="Enter your email"
+                class="w-full py-3 ps-12 pe-4 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-brand focus:ring-0.5 focus:ring-brand transition-all">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between items-center ps-1">
+              <label for="id_password" class="text-sm text-white/80 block ps-1">Password</label>
+
+            </div>
+
+            <div class="relative">
+              <span class="absolute inset-y-0 start-0 flex items-center ps-4 text-white/80">
+                <i class="sz-lock text-xl"></i>
+              </span>
+              <input type="password" id="id_password" placeholder="••••••••"
+                class="w-full py-3 ps-12 pe-12 bg-white/5 border border-white/10 rounded-2xl text-white placeholder:text-white/30 focus:outline-none focus:border-brand focus:ring-0.5 focus:ring-brand transition-all">
+
+            </div>
+            <span class="text-xs text-white/60 block ps-1 mt-1">Must be at least 8 characters.</span>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 bg-brand rounded-full text-white font-medium text-base shadow-xl shadow-brand/20 hover:bg-brand/90 hover:scale-[1.02] active:scale-95 transition-all duration-300">
+            Get Started
+          </button>
+        </form>
+        <!-- Divider -->
+        <div class="relative flex items-center gap-4">
+          <div class="grow h-px bg-white/15"></div>
+          <span class="text-white/60 text-xs uppercase tracking-widest font-medium">Or</span>
+          <div class="grow h-px bg-white/15"></div>
+        </div>
+        <!-- Social Login Group -->
+        <div class="space-y-4">
+          <button
+            class="w-full flex items-center justify-center gap-3 py-3 bg-white rounded-full transition-all duration-300 hover:bg-white/90 group">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="#4285F4"
+                d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46c-.28 1.5-1.12 2.77-2.4 3.62v3.01h3.88c2.27-2.09 3.58-5.17 3.58-8.82z" />
+              <path fill="#34A853"
+                d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-3.01c-1.07.72-2.45 1.14-4.06 1.14-3.13 0-5.77-2.11-6.71-4.95H1.28v3.11C3.25 21.31 7.31 24 12 24z" />
+              <path fill="#FBBC05"
+                d="M5.29 14.28c-.24-.72-.38-1.49-.38-2.28s.14-1.56.38-2.28V6.61H1.28A11.94 11.94 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4.01-3.11z" />
+              <path fill="#EA4335"
+                d="M12 4.77c1.76 0 3.34.61 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.69 1.28 6.61l4.01 3.11c.94-2.84 3.58-4.95 6.71-4.95z" />
+            </svg>
+            <span class="text-black font-medium">Sign up with Google</span>
+          </button>
+
+          <button
+            class="w-full flex items-center justify-center gap-3 py-3 bg-white rounded-full transition-all duration-300 hover:bg-white/90 group">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path
+                d="M12.97 18.4 8.27 23.08c-.14.08-.32.29-.7.18-.2-.07-.44-.29-.48-.55v-.01L5.74 14.63l1.1-.83 2.69 1.58-.17-.1 3.45 2.02c.27.28.27.72 0 1Z"
+                fill="#009AE4" />
+              <path
+                d="M23.99 1.55 19.72 22.73c-.04.23-.21.42-.44.51-.08.04-.17.05-.25.05-.14 0-.28-.04-.41-.13-.14-.1-10.5-7.5-9.84-7.03-6.27-3.11-3-1.47-8.39-4.16A.58.58 0 0 1 0 11.33c.01-.28.17-.52.42-.63L23.02.76c.24-.1.52-.07.71.1l.1.1c.14.17.2.38.16.59Z"
+                fill="#25D9F8" />
+              <path d="M23.83.95 9.52 15.38l-.74.76-1.21 7.13c-.2-.07-.44-.29-.48-.55v-.01L5.74 14.63l1.1-.83L23.83.95Z"
+                fill="#00C0F1" />
+            </svg>
+
+            <span class="text-black font-medium">Sign up with Telegram</span>
+          </button>
+        </div>
+
+        <!-- Footer -->
+        <p class="text-center text-white/40">
+          Already have an account?
+          <a href="login.html" class="text-blue hover:text-blue/80 font-medium transition-all ms-1">Sign In</a>
+        </p>
+
+      </div>
+
+
+
+    </div>
+
+
+
+  </main>
+</body>
+
+</html>

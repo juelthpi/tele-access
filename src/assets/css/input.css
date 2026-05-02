@@ -1,0 +1,306 @@
+@import "./typography.css";
+@import "./hero-animation.css";
+
+body {
+  @apply font-primary;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  background-color: var(--darkblack);
+  overflow-x: hidden;
+}
+
+
+.container {
+  max-width: 1320px;
+  padding-left: 12px;
+  padding-right: 12px;
+  margin: auto;
+  z-index: 30;
+  position: relative;
+}
+
+@layer components {
+
+  .border-primary {
+    @apply border border-brand/20;
+  }
+
+  .section-gap {
+    @apply pb-10 md:pb-18 pt-10 md:pt-18;
+  }
+
+  .inner-gap {
+    @apply mt-8 lg:mt-12;
+  }
+
+  .hero-bg {
+    background: linear-gradient(90.55deg, var(--brand) -31.44%, #060A17 68.91%);
+  }
+
+  .bgradient {
+    background: linear-gradient(146.49deg, color-mix(in srgb, var(--brand) 1.6%, transparent) 19.92%, color-mix(in srgb, var(--brand) 16%, transparent) 99.92%);
+  }
+
+  .bgradient-2 {
+    background: linear-gradient(136.53deg, color-mix(in srgb, var(--brand) 44%, transparent) 8.95%, color-mix(in srgb, var(--brand) 4.4%, transparent) 82.05%);
+  }
+
+  .bgradient-3 {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 0%, transparent) 24%, color-mix(in srgb, var(--brand) 15%, transparent) 100%);
+  }
+
+  .primary-btn {
+    @apply px-4 py-2 lg:px-7 lg:py-3 rounded-full border border-transparent font-semibold text-sm text-white cursor-pointer bg-brand transition-all duration-300 flex items-center gap-2.5 hover:bg-brand/80 justify-center;
+    box-shadow: 0px 0px 24px 0px color-mix(in srgb, var(--brand) 60%, transparent), 0px 4px 14px 0px #FFFFFF0A;
+  }
+
+  .secondary-btn,
+  .secondary-btn-md {
+    @apply relative font-semibold text-white cursor-pointer transition-all duration-300 flex items-center justify-center gap-2.5;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+  }
+
+  .secondary-btn {
+    @apply px-4 py-2 lg:px-7 lg:py-3 rounded-full text-sm;
+  }
+
+  .secondary-btn-md {
+    @apply px-3 py-1.5 lg:px-5 lg:py-2 rounded-full text-sm;
+  }
+
+  .primary-btn-md {
+    @apply px-3 py-1.5 lg:px-5 lg:py-2 rounded-full border border-transparent font-semibold text-sm text-white cursor-pointer bg-brand transition-all duration-300 flex items-center gap-2.5 hover:bg-brand/80;
+    box-shadow: 0px 0px 24px 0px color-mix(in srgb, var(--brand) 60%, transparent), 0px 4px 14px 0px #FFFFFF0A;
+  }
+
+  .secondary-btn::before,
+  .secondary-btn-md::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.3) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .secondary-btn:hover,
+  .secondary-btn-md:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .filter-btn {
+    @apply px-5 py-2 rounded-full font-medium text-sm text-gray-100 uppercase cursor-pointer bg-white/5 backdrop-blur-md border border-white/10 transition-all duration-300 flex items-center gap-2.5 opacity-70;
+  }
+
+  nav a.active {
+    @apply text-brand;
+  }
+
+  .nav-link {
+    @apply text-white/80 hover:text-white text-base font-medium transition-colors
+  }
+
+  .pricing-tab {
+    @apply px-5 md:px-8 py-2 md:py-2.5 rounded-full font-medium text-base cursor-pointer transition-all duration-300 text-white/60 border border-transparent;
+  }
+
+  .pricing-tab.active-tab {
+    @apply text-white border-white/20;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.filter-btn.active {
+  @apply from-brand to-secondary bg-linear-to-r text-white shadow-indigo-500/30 opacity-100;
+}
+
+.filter-hide {
+  @apply opacity-0 scale-95 pointer-events-none absolute;
+}
+
+.filter-show {
+  @apply opacity-100 scale-100 relative;
+}
+
+
+
+/* Start Tab css  */
+
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Start accordion css */
+.transition-max-height {
+  transition: max-height 0.5s ease-in-out;
+}
+
+.transition-max-height {
+  transition: max-height 0.5s ease-in-out;
+}
+
+.icon-closed,
+.icon-open {
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.icon-closed.active,
+.icon-open.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.icon-closed,
+.icon-open {
+  opacity: 0;
+  transform: scale(0.8);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-wrapper {
+  position: relative;
+  width: 28px;
+  height: 28px;
+}
+
+.default-arrow {
+  transition: transform 0.4s ease-in-out;
+}
+
+.accordion-header {
+  cursor: pointer;
+}
+
+.accordion-header[aria-expanded="true"] {
+  @apply bg-brand/10;
+}
+
+.accordion-header[aria-expanded="true"] {
+  @apply bg-brand/10;
+}
+
+/* end accordion css */
+/* start modal css */
+.modal-backdrop {
+  transition: opacity 0.3s ease-in-out;
+}
+
+.modal-content {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-content.scale {
+  transform: scale(0.9);
+  opacity: 0;
+}
+
+.modal-content.scale.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal-content.slide-top {
+  transform: translateY(-50px);
+  opacity: 0;
+}
+
+.modal-content.slide-top.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.modal-content.fade {
+  opacity: 0;
+}
+
+.modal-content.fade.show {
+  opacity: 1;
+}
+
+.modal-content.scale {
+  transform: scale(0.9);
+  opacity: 0;
+}
+
+.modal-content.scale.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.gradient-text {
+  background: linear-gradient(289.89deg, var(--brand) -20.13%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes shape-fluid {
+
+  0%,
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.05) translate(-10px, -15px);
+  }
+}
+
+.animate-shape-fluid {
+  animation: shape-fluid 12s ease-in-out infinite;
+}
+
+/* Hide connector line on last step */
+.process-step:last-child .process-line {
+  display: none;
+}
+
+/* Process Stepper active state */
+.process-step.is-active .process-dot {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--brand) 50%, transparent);
+}
+
+.process-step.is-active .process-line {
+  background: linear-gradient(to bottom, var(--brand), rgba(255, 255, 255, 0.05));
+}
+
+.process-step.is-active .process-card {
+  border-color: color-mix(in srgb, var(--brand) 40%, transparent);
+  background-color: color-mix(in srgb, var(--brand) 5%, transparent);
+}
+
+.process-step.is-active .process-card h5 {
+  color: #fff;
+}
+
+.process-step.is-active .process-card p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.process-step.is-active .process-card span {
+  color: rgba(255, 255, 255, 0.08);
+}
