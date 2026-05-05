@@ -17,17 +17,15 @@
 </head>
 
 <body>
-  <main class="min-h-screen flex flex-col md:flex-row bg-darkblack overflow-hidden relative">
-
+  <main class="min-h-screen flex flex-col lg:flex-row bg-darkblack overflow-hidden relative">
     <!-- Left Side: Image Content -->
-    <div class="hidden md:block md:w-1/2 sticky top-0 h-screen overflow-hidden">
+    <div class="hidden lg:block lg:w-1/2 sticky top-0 h-screen overflow-hidden">
       <img src="assets/images/auth/1.jpg" alt="Trading environment" class="absolute inset-0 w-full h-full object-cover">
       <!-- Subtle Overlay for depth -->
       <div class="absolute inset-0 bg-linear-to-t from-darkblack/80 via-transparent to-transparent"></div>
     </div>
-
     <!-- Right Side: Login Form -->
-    <div class="w-full md:w-1/2 flex flex-col justify-center items-center p-6 relative z-10">
+    <div class="w-full lg:w-1/2 flex flex-col justify-center items-center p-6 relative z-10 lg:mt-0 mt-10">
 
       <div class="w-full max-w-lg space-y-10">
 
@@ -79,6 +77,24 @@
         <!-- Credentials Form -->
         <form class="space-y-4">
           <div class="space-y-2">
+            <div class="flex flex-col gap-3 py-1">
+              <!-- Success Message (Show when subscribe is successful) -->
+              <div class="flex items-start gap-2 p-2 rounded-lg bg-green/10 border border-green/20 backdrop-blur-md">
+                <i class="sz-check-out text-xl text-green"></i>
+                <div>
+
+                  <p class="text-green/80 text-sm mt-0.5">Thank you for joining.</p>
+                </div>
+              </div>
+
+              <!-- Error Message (Show when subscribe fails) -->
+              <div class="flex items-start gap-2 p-2 rounded-lg bg-red/10 border border-red/20 backdrop-blur-md">
+                <i class="sz-x-close text-xl text-red"></i>
+                <div>
+                  <p class="text-red/80 text-sm mt-0.5">Please ensure your email address is correct.</p>
+                </div>
+              </div>
+            </div>
             <label for="id_login" class="text-sm text-white/80 block ps-1">Email address or username</label>
             <div class="relative">
               <span class="absolute inset-y-0 start-0 flex items-center ps-4 text-white/80">
@@ -90,6 +106,24 @@
           </div>
 
           <div class="space-y-2">
+            <div class="flex flex-col gap-3 py-1">
+              <!-- Success Message (Show when subscribe is successful) -->
+              <div class="flex items-start gap-2 p-2 rounded-lg bg-green/10 border border-green/20 backdrop-blur-md">
+                <i class="sz-check-out text-xl text-green"></i>
+                <div>
+
+                  <p class="text-green/80 text-sm mt-0.5">Thank you for joining.</p>
+                </div>
+              </div>
+
+              <!-- Error Message (Show when subscribe fails) -->
+              <div class="flex items-start gap-2 p-2 rounded-lg bg-red/10 border border-red/20 backdrop-blur-md">
+                <i class="sz-x-close text-xl text-red"></i>
+                <div>
+                  <p class="text-red/80 text-sm mt-0.5">Please ensure your email address is correct.</p>
+                </div>
+              </div>
+            </div>
             <div class="flex justify-between items-center ps-1">
               <label for="id_password" class="text-sm text-white/80 block ps-1">Password</label>
               <a href="forgot-password.html" class="text-blue hover:text-blue/80 text-sm transition-colors">Forgot
@@ -113,7 +147,8 @@
         <!-- Footer -->
         <p class="text-center text-white/40">
           Don't have an account?
-          <a href="sign-up.html" class="text-blue hover:text-blue/80 font-medium transition-all ms-1">Create account</a>
+          <a href="registration.html" class="text-blue hover:text-blue/80 font-medium transition-all ms-1">Create
+            account</a>
         </p>
       </div>
     </div>
